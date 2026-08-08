@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Interview Experiences | AlumniNexus{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Interview Experiences</h2>
+  {% if can_post %}<a href="{% url 'insights:experience_post' %}" class="btn btn-primary">Post Experience</a>{% endif %}
+</div>
+<div class="row g-3">
+  {% for exp in experiences %}
+  <div class="col-md-6">
+    <div class="card h-100"><div class="card-body">
+      <div class="d-flex justify-content-between">
+        <h5 class="card-title">{{ exp.title }}</h5>
+        {% if not exp.verified %}<span class="badge badge-pending text-white">Pending</span>{% endif %}
+      </div>
+      <h6 class="card-subtitle mb-2 text-muted">{{ exp.company }}</h6>
+      <p class="card-text speech-text" data-speech-text="{{ exp.content }}">{{ exp.content }}</p>
+      <p class="small text-muted mb-2">by {{ exp.posted_by.name }}</p>
+      <button type="button" class="btn btn-sm btn-outline-secondary speak-btn">&#128266; Listen</button>
+    </div></div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No interview experiences shared yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Text to Speech — reads each experience aloud via the browser's built-in
+// speech synthesis. Text comes from a data attribute (Django auto-escapes it
+// into the HTML, the browser decodes it back to plain text) rather than being
+// interpolated into a JS string, so nothing in a post can break out as code.
+document.querySelectorAll(".speak-btn").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const text = button.closest(".card-body").querySelector(".speech-text").dataset.speechText;
+    if (!("speechSynthesis" in window)) {
+      alert("Text-to-speech isn't supported in this browser.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard | AlumniNexus{% endblock %}
+{% block content %}
+<h2 class="mb-4">Welcome, {{ user.name }}</h2>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Alumni Directory</h5>
+      <p class="card-text text-muted">Browse and connect with alumni.</p>
+      <a href="{% url 'accounts:directory' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Job Referrals</h5>
+      <p class="card-text text-muted">Verified referrals posted by alumni.</p>
+      <a href="{% url 'referrals:list' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Interview Experiences</h5>
+      <p class="card-text text-muted">Read (and listen to) alumni interview experiences.</p>
+      <a href="{% url 'insights:experience_list' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Success Stories</h5>
+      <p class="card-text text-muted">Get inspired by alumni journeys.</p>
+      <a href="{% url 'insights:story_list' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Resource Bank</h5>
+      <p class="card-text text-muted">Browse study materials shared by alumni.</p>
+      <a href="{% url 'resources:list' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Company Reviews</h5>
+      <p class="card-text text-muted">Insider reviews from alumni.</p>
+      <a href="{% url 'insights:review_list' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Chat Alumni</h5>
+      <p class="card-text text-muted">Message alumni directly.</p>
+      <a href="{% url 'chat:contacts' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Mock Interview Scheduler</h5>
+      <p class="card-text text-muted">Book a slot with an alumni interviewer.</p>
+      <a href="{% url 'interviews:list' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Podcasts</h5>
+      <p class="card-text text-muted">Listen to alumni experiences.</p>
+      <a href="{% url 'podcasts:list' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

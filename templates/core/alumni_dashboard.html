@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Alumni Dashboard | AlumniNexus{% endblock %}
+{% block content %}
+<h2 class="mb-4">Welcome, {{ user.name }}</h2>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Post Referral</h5>
+      <p class="card-text text-muted">Share a job opportunity with students.</p>
+      <a href="{% url 'referrals:post' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Post Experience</h5>
+      <p class="card-text text-muted">Share an interview experience.</p>
+      <a href="{% url 'insights:experience_post' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Post Story</h5>
+      <p class="card-text text-muted">Share your success story.</p>
+      <a href="{% url 'insights:story_post' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Post Resource</h5>
+      <p class="card-text text-muted">Upload study materials for students.</p>
+      <a href="{% url 'resources:upload' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Post Review</h5>
+      <p class="card-text text-muted">Review a company you've worked at.</p>
+      <a href="{% url 'insights:review_post' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Chat Students</h5>
+      <p class="card-text text-muted">Message students directly.</p>
+      <a href="{% url 'chat:contacts' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">My Interview Slots</h5>
+      <p class="card-text text-muted">Create interview slots for students to book.</p>
+      <a href="{% url 'interviews:mine' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="card-title">My Podcasts</h5>
+      <p class="card-text text-muted">Upload and manage your podcasts.</p>
+      <a href="{% url 'podcasts:mine' %}" class="btn btn-primary btn-sm">Open</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

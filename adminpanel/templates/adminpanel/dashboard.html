@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | AlumniNexus{% endblock %}
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+<div class="row g-3">
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.total_users }}</h3><p class="text-muted mb-0">Total Users</p></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.students }}</h3><p class="text-muted mb-0">Students</p></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.alumni }}</h3><p class="text-muted mb-0">Alumni</p></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><h3>{{ stats.pending_count }}</h3><p class="text-muted mb-0">Pending Moderation</p></div></div>
+</div>
+
+<div class="mt-4 d-flex flex-wrap gap-2">
+  <a href="{% url 'adminpanel:user_list' %}" class="btn btn-primary">User Management</a>
+  <a href="{% url 'adminpanel:content_moderation' %}" class="btn btn-outline-primary">Content Moderation</a>
+  <a href="{% url 'adminpanel:analytics' %}" class="btn btn-outline-primary">Analytics Dashboard</a>
+  <a href="{% url 'adminpanel:role_conversion' %}" class="btn btn-outline-primary">Role Conversion</a>
+</div>
+{% endblock %}

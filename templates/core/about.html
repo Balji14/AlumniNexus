@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}About | AlumniNexus{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+{% endblock %}
+{% block content %}
+<div class="text-center mb-5">
+  <h1 class="hero-title"><i class="bi bi-bank"></i> About AlumniNexus</h1>
+  <p class="col-md-8 mx-auto text-muted fs-5">
+    A unified platform for alumni engagement and student career acceleration.
+  </p>
+</div>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3"><i class="bi bi-lightbulb-fill text-warning"></i> Introduction</h2>
+  <p>
+    AlumniNexus is a centralized alumni portal that connects students with placed alumni across
+    all branches to promote knowledge sharing, career guidance, and mentorship. It empowers
+    students to access real alumni experiences, interview strategies, success stories, and mock
+    interview opportunities, while creating a strong ecosystem of resources to boost confidence
+    and preparation.
+  </p>
+</section>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3"><i class="bi bi-people-fill text-danger"></i> Problem Statement</h2>
+  <p>
+    Critical placement resources and alumni experiences are often scattered across informal
+    channels, making it difficult for students to seek reliable guidance or mentorship. This lack
+    of a centralized platform results in underprepared students, less confidence, and limited
+    access to genuine job referrals and professional networks.
+  </p>
+</section>
+
+<section class="mb-5">
+  <h2 class="h4 mb-3"><i class="bi bi-diagram-3-fill text-success"></i> What AlumniNexus Provides</h2>
+  <ul>
+    <li><strong>Mock Interview Scheduler:</strong> Book one-on-one practice sessions with alumni and receive personalized feedback.</li>
+    <li><strong>Alumni Directory:</strong> Search alumni by company, batch, or skills to find the right mentor.</li>
+    <li><strong>Trusted Job Referral Board:</strong> Access opportunities posted by alumni, verified by admins before students see them.</li>
+    <li><strong>Podcasts &amp; Interview Experiences:</strong> Alumni share their journeys via audio, story, or text — with text-to-speech for accessibility.</li>
+  </ul>
+</section>
+
+<section class="mb-5 row g-4">
+  <div class="col-md-6">
+    <h2 class="h5 mb-2"><i class="bi bi-window text-primary"></i> Frontend</h2>
+    <p>Server-rendered Django templates with Bootstrap 5 — no separate build step or JavaScript framework required.</p>
+  </div>
+  <div class="col-md-6">
+    <h2 class="h5 mb-2"><i class="bi bi-hdd-network text-secondary-accent"></i> Backend</h2>
+    <p>Django 5, with Django Channels for real-time chat over WebSockets.</p>
+  </div>
+  <div class="col-md-6">
+    <h2 class="h5 mb-2"><i class="bi bi-database-fill text-success"></i> Database</h2>
+    <p>PostgreSQL, with Django's ORM and migrations for schema management.</p>
+  </div>
+  <div class="col-md-6">
+    <h2 class="h5 mb-2"><i class="bi bi-shield-lock-fill"></i> Security</h2>
+    <p>Django's session authentication and CSRF protection, with server-side role checks on every restricted view.</p>
+  </div>
+</section>
+
+<section class="p-4 bg-white rounded-4 shadow-sm">
+  <h2 class="h4 mb-3"><i class="bi bi-quote"></i> Conclusion</h2>
+  <p class="mb-0">
+    AlumniNexus serves as a centralized bridge between students and alumni, offering authentic
+    guidance, mentorship, and opportunities for career growth. By fostering networking and
+    knowledge sharing, it helps students feel better prepared and confident in their professional
+    journeys.
+  </p>
+</section>
+{% endblock %}

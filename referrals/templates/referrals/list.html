@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Job Referrals | AlumniNexus{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Job Referrals</h2>
+  {% if can_post %}
+    <a href="{% url 'referrals:post' %}" class="btn btn-primary">Post Referral</a>
+  {% endif %}
+</div>
+
+{% if referrals %}
+  <div class="row g-3">
+    {% for job in referrals %}
+    <div class="col-md-6">
+      <div class="card h-100"><div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h5 class="card-title">{{ job.role_title }}</h5>
+          {% if job.verified %}
+            <span class="badge badge-verified text-white">Verified</span>
+          {% else %}
+            <span class="badge badge-pending text-white">Pending verification</span>
+          {% endif %}
+        </div>
+        <h6 class="card-subtitle mb-2 text-muted">{{ job.company }}{% if job.location %} &middot; {{ job.location }}{% endif %}</h6>
+        <p class="card-text">{{ job.description|truncatewords:30 }}</p>
+        <p class="small text-muted mb-2">
+          {{ job.get_job_type_display }}
+          {% if job.deadline %} &middot; Apply by {{ job.deadline }}{% endif %}
+          &middot; Posted by {{ job.posted_by.name }}
+        </p>
+        <a href="{{ job.link }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Apply</a>
+        {% if job.file %}<a href="{{ job.file.url }}" class="btn btn-sm btn-outline-secondary">Attachment</a>{% endif %}
+      </div></div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">No referrals available right now.</p>
+{% endif %}
+{% endblock %}

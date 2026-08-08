@@ -1,0 +1,10 @@
+Django>=5.2,<5.3
+channels>=4.3,<4.4
+channels_redis>=4.3,<4.4
+daphne>=4.2,<4.3
+django-environ>=0.14,<0.15
+psycopg[binary]>=3.3,<3.4
+django-storages>=1.14,<1.15
+boto3>=1.43,<1.44
+whitenoise>=6.12,<6.13
+Pillow>=12.3,<12.4

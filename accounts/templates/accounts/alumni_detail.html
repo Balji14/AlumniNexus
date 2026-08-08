@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ alumni.name }} | AlumniNexus{% endblock %}
+{% block content %}
+<a href="{% url 'accounts:directory' %}" class="btn btn-link mb-3">&larr; Back to Directory</a>
+
+<div class="card">
+  <div class="card-body p-4">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <img src="{{ alumni.image.url }}" class="rounded-circle" width="100" height="100" style="object-fit:cover">
+      <div>
+        <h3 class="mb-0">{{ alumni.name }}</h3>
+        <p class="text-muted mb-0">{{ alumni.batch|default:"" }}</p>
+        <p class="mb-0">{{ alumni.company|default:"" }}</p>
+      </div>
+    </div>
+    {% if alumni.bio %}<p>{{ alumni.bio }}</p>{% endif %}
+    {% if alumni.skills_list %}
+      <div class="mb-3">
+        {% for skill in alumni.skills_list %}<span class="badge bg-secondary me-1">{{ skill }}</span>{% endfor %}
+      </div>
+    {% endif %}
+    <a href="{% url 'chat:room' alumni.pk %}" class="btn btn-primary">Message {{ alumni.name }}</a>
+  </div>
+</div>
+
+{% if stories %}
+  <h4 class="mt-4">Success Stories</h4>
+  {% for story in stories %}
+    <div class="card mb-2"><div class="card-body"><h6>{{ story.title }}</h6><p>{{ story.story|truncatewords:40 }}</p></div></div>
+  {% endfor %}
+{% endif %}
+
+{% if experiences %}
+  <h4 class="mt-4">Interview Experiences</h4>
+  {% for exp in experiences %}
+    <div class="card mb-2"><div class="card-body"><h6>{{ exp.title }} &middot; {{ exp.company }}</h6><p>{{ exp.content|truncatewords:40 }}</p></div></div>
+  {% endfor %}
+{% endif %}
+
+{% if reviews %}
+  <h4 class="mt-4">Company Reviews</h4>
+  {% for review in reviews %}
+    <div class="card mb-2"><div class="card-body"><h6>{{ review.company }} &middot; {{ review.rating }}/5</h6><p>{{ review.review|truncatewords:40 }}</p></div></div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

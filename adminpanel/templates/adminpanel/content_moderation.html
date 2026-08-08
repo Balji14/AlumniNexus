@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Content Moderation | AlumniNexus{% endblock %}
+{% block content %}
+<h2 class="mb-4">Content Moderation</h2>
+
+<h5>Job Referrals</h5>
+<div class="table-responsive mb-4">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Role</th><th>Company</th><th>Posted By</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for job in referrals %}
+      <tr>
+        <td>{{ job.role_title }}</td><td>{{ job.company }}</td><td>{{ job.posted_by.name }}</td>
+        <td>{% if job.verified %}<span class="badge bg-success">Verified</span>{% else %}<span class="badge bg-secondary">Pending</span>{% endif %}</td>
+        <td class="d-flex gap-1">
+          {% if not job.verified %}<form method="post" action="{% url 'adminpanel:referral_verify' job.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success">Verify</button></form>{% endif %}
+          <form method="post" action="{% url 'adminpanel:referral_delete' job.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="5" class="text-muted">None yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h5>Company Reviews</h5>
+<div class="table-responsive mb-4">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Company</th><th>Rating</th><th>Posted By</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for review in reviews %}
+      <tr>
+        <td>{{ review.company }}</td><td>{{ review.rating }}/5</td><td>{{ review.posted_by.name }}</td>
+        <td>{% if review.verified %}<span class="badge bg-success">Verified</span>{% else %}<span class="badge bg-secondary">Pending</span>{% endif %}</td>
+        <td class="d-flex gap-1">
+          {% if not review.verified %}<form method="post" action="{% url 'adminpanel:review_verify' review.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success">Verify</button></form>{% endif %}
+          <form method="post" action="{% url 'adminpanel:review_delete' review.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="5" class="text-muted">None yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h5>Success Stories</h5>
+<div class="table-responsive mb-4">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Title</th><th>Posted By</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for story in stories %}
+      <tr>
+        <td>{{ story.title }}</td><td>{{ story.posted_by.name }}</td>
+        <td>{% if story.verified %}<span class="badge bg-success">Verified</span>{% else %}<span class="badge bg-secondary">Pending</span>{% endif %}</td>
+        <td class="d-flex gap-1">
+          {% if not story.verified %}<form method="post" action="{% url 'adminpanel:story_verify' story.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success">Verify</button></form>{% endif %}
+          <form method="post" action="{% url 'adminpanel:story_delete' story.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="4" class="text-muted">None yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h5>Interview Experiences</h5>
+<div class="table-responsive mb-4">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Title</th><th>Company</th><th>Posted By</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for exp in experiences %}
+      <tr>
+        <td>{{ exp.title }}</td><td>{{ exp.company }}</td><td>{{ exp.posted_by.name }}</td>
+        <td>{% if exp.verified %}<span class="badge bg-success">Verified</span>{% else %}<span class="badge bg-secondary">Pending</span>{% endif %}</td>
+        <td class="d-flex gap-1">
+          {% if not exp.verified %}<form method="post" action="{% url 'adminpanel:experience_verify' exp.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success">Verify</button></form>{% endif %}
+          <form method="post" action="{% url 'adminpanel:experience_delete' exp.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="5" class="text-muted">None yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h5>Resources</h5>
+<div class="table-responsive mb-4">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Book</th><th>Branch</th><th>Uploaded By</th><th></th></tr></thead>
+    <tbody>
+      {% for resource in resources %}
+      <tr>
+        <td>{{ resource.book_name }}</td><td>{{ resource.branch }}</td><td>{{ resource.uploaded_by.name|default:"Unknown" }}</td>
+        <td><form method="post" action="{% url 'adminpanel:resource_delete' resource.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form></td>
+      </tr>
+      {% empty %}<tr><td colspan="4" class="text-muted">None yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h5>Podcasts</h5>
+<div class="table-responsive">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Title</th><th>Alumni</th><th></th></tr></thead>
+    <tbody>
+      {% for podcast in podcasts %}
+      <tr>
+        <td>{{ podcast.title }}</td><td>{{ podcast.alumni.name }}</td>
+        <td><form method="post" action="{% url 'adminpanel:podcast_delete' podcast.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form></td>
+      </tr>
+      {% empty %}<tr><td colspan="3" class="text-muted">None yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

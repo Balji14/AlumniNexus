@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AlumniNexus{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/site.css' %}?v=5">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'core:home' %}">AlumniNexus</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        {% if not user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
+        {% endif %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
+        {% if user.is_authenticated %}
+          {% if user.is_student %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'core:student_dashboard' %}">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'referrals:list' %}">Job Referrals</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'resources:list' %}">Resource Bank</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'chat:contacts' %}">Chat Alumni</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">More</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'accounts:directory' %}">Alumni Directory</a></li>
+                <li><a class="dropdown-item" href="{% url 'insights:experience_list' %}">Interview Experiences</a></li>
+                <li><a class="dropdown-item" href="{% url 'insights:story_list' %}">Success Stories</a></li>
+                <li><a class="dropdown-item" href="{% url 'insights:review_list' %}">Company Reviews</a></li>
+                <li><a class="dropdown-item" href="{% url 'interviews:list' %}">Mock Interview Scheduler</a></li>
+                <li><a class="dropdown-item" href="{% url 'interviews:bookings' %}">My Bookings</a></li>
+                <li><a class="dropdown-item" href="{% url 'podcasts:list' %}">Podcasts</a></li>
+              </ul>
+            </li>
+          {% elif user.is_alumni %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'core:alumni_dashboard' %}">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'referrals:post' %}">Post Referral</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'resources:upload' %}">Post Resource</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'chat:contacts' %}">Chat Students</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">More</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li>
+                <li><a class="dropdown-item" href="{% url 'accounts:profile_edit' %}">Manage Profile</a></li>
+                <li><a class="dropdown-item" href="{% url 'insights:experience_post' %}">Post Experience</a></li>
+                <li><a class="dropdown-item" href="{% url 'insights:story_post' %}">Post Story</a></li>
+                <li><a class="dropdown-item" href="{% url 'insights:review_post' %}">Post Review</a></li>
+                <li><a class="dropdown-item" href="{% url 'interviews:mine' %}">My Interview Slots</a></li>
+                <li><a class="dropdown-item" href="{% url 'podcasts:mine' %}">My Podcasts</a></li>
+              </ul>
+            </li>
+          {% elif user.is_admin_role %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'adminpanel:dashboard' %}">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'adminpanel:user_list' %}">User Management</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'adminpanel:content_moderation' %}">Content Moderation</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'adminpanel:analytics' %}">Analytics Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'adminpanel:role_conversion' %}">Role Conversion</a></li>
+          {% endif %}
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{{ user.name }} ({{ user.get_role_display }})</a></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:register' %}">Register</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

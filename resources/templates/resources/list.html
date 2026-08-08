@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Resource Bank | AlumniNexus{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Resource Bank</h2>
+  {% if can_upload %}
+    <a href="{% url 'resources:upload' %}" class="btn btn-primary">Upload Resource</a>
+  {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-auto">
+    <input type="text" name="branch" value="{{ branch }}" class="form-control" placeholder="Filter by branch">
+  </div>
+  <div class="col-auto">
+    <input type="text" name="subject" value="{{ subject }}" class="form-control" placeholder="Filter by subject">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-secondary" type="submit">Filter</button>
+    <a href="{% url 'resources:list' %}" class="btn btn-link">Clear</a>
+  </div>
+</form>
+
+{% if resources %}
+  <div class="table-responsive">
+    <table class="table table-hover bg-white">
+      <thead><tr><th>Book</th><th>Branch</th><th>Subject</th><th>Uploaded By</th><th>Date</th><th></th></tr></thead>
+      <tbody>
+        {% for resource in resources %}
+        <tr>
+          <td>{{ resource.book_name }}</td>
+          <td>{{ resource.branch }}</td>
+          <td>{{ resource.subject }}</td>
+          <td>{{ resource.uploaded_by.name|default:"Unknown" }}</td>
+          <td>{{ resource.created_at|date:"M d, Y" }}</td>
+          <td><a href="{{ resource.file.url }}" class="btn btn-sm btn-outline-primary" download>Download</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">No resources found.</p>
+{% endif %}
+{% endblock %}

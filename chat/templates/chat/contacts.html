@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Chat | AlumniNexus{% endblock %}
+{% block content %}
+<h2 class="mb-3">{% if user.is_student %}Alumni{% else %}Students{% endif %} you can message</h2>
+<div class="list-group">
+  {% for contact in contacts %}
+    <a href="{% url 'chat:room' contact.pk %}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+      <img src="{{ contact.image.url }}" class="rounded-circle" width="40" height="40" style="object-fit:cover">
+      <span>{{ contact.name }}</span>
+    </a>
+  {% empty %}
+    <p class="text-muted">No contacts available yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

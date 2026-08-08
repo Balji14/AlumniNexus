@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Manage Users | AlumniNexus{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Manage Users</h2>
+  <a href="{% url 'adminpanel:role_conversion' %}" class="btn btn-outline-primary btn-sm">Role Conversion</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-auto">
+    <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name or email">
+  </div>
+  <div class="col-auto">
+    <select name="role" class="form-select">
+      <option value="">All roles</option>
+      {% for value, label in roles %}
+        <option value="{{ value }}" {% if role_filter == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-secondary" type="submit">Filter</button>
+    <a href="{% url 'adminpanel:user_list' %}" class="btn btn-link">Clear</a>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th></th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.get_role_display }}</td>
+        <td>{% if u.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Inactive</span>{% endif %}</td>
+        <td>{{ u.created_at|date:"M d, Y" }}</td>
+        <td>
+          {% if u.id != user.id %}
+          <form method="post" action="{% url 'adminpanel:user_toggle_active' u.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-sm {% if u.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">
+              {% if u.is_active %}Deactivate{% else %}Activate{% endif %}
+            </button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

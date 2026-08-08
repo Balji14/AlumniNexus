@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My Interview Slots | AlumniNexus{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">My Interview Slots</h2>
+  <a href="{% url 'interviews:create' %}" class="btn btn-primary">New Slot</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Role</th><th>Company</th><th>Date</th><th>Time</th><th>Status</th><th>Booked By</th><th></th></tr></thead>
+    <tbody>
+      {% for interview in interviews %}
+      <tr>
+        <td>{{ interview.role_title }}</td>
+        <td>{{ interview.company }}</td>
+        <td>{{ interview.date }}</td>
+        <td>{{ interview.time }}</td>
+        <td>{{ interview.status }}</td>
+        <td>{{ interview.booked_by.name|default:"—" }}</td>
+        <td>
+          {% if interview.status == "Open" %}
+          <form method="post" action="{% url 'interviews:delete' interview.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-muted">You haven't created any slots yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

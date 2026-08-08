@@ -1,0 +1,160 @@
+/*
+ * Theme ported from the original MERN/React frontend's Tailwind config
+ * (Frontend/frontend/tailwind.config.js, src/index.css):
+ *   primary: #0D9488 (teal-600), secondary: #8B5CF6 (violet-500),
+ *   background: #F9FAFB (gray-50), accent: #1F2937 (gray-800).
+ * Light mode only.
+ *
+ * NOTE: Bootstrap 5.3's .btn-primary/.badge etc. bake literal hex colors
+ * into their own locally-scoped custom properties at build time (e.g.
+ * `.btn-primary { --bs-btn-bg: #0d6efd; }`) rather than reading the root
+ * --bs-primary variable at render time. Overriding --bs-primary alone does
+ * NOT retint them. Every rule below sets colors directly on the actual
+ * classes used in the templates instead of relying on that indirection.
+ */
+
+:root {
+  --site-primary: #0d9488;
+  --site-primary-dark: #0f766e;
+  --site-secondary: #8b5cf6;
+  --site-bg: #f9fafb;
+  --site-accent: #1f2937;
+}
+
+html, body {
+  background-color: var(--site-bg);
+  color: var(--site-accent);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+}
+
+a {
+  color: var(--site-primary);
+}
+a:hover {
+  color: var(--site-primary-dark);
+}
+
+.card {
+  border-radius: 1rem;
+  border-color: #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Header / navbar: solid brand-teal bar with white text/icons. --- */
+.site-navbar {
+  background-color: var(--site-primary) !important;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.site-navbar .navbar-brand {
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.site-navbar .navbar-nav {
+  align-items: center;
+}
+.site-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.92) !important;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus,
+.site-navbar .nav-link.dropdown-toggle:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+.site-navbar .dropdown-menu {
+  border: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+.site-navbar .dropdown-item:hover,
+.site-navbar .dropdown-item:focus {
+  background-color: #f0fdfa;
+  color: var(--site-primary-dark);
+}
+.site-navbar .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.site-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.site-navbar .btn-outline-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-border-color: #ffffff;
+  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-hover-color: var(--site-primary);
+  --bs-btn-hover-border-color: #ffffff;
+}
+
+/* --- Buttons: direct color overrides, since .btn-primary's own internal
+   variables are hardcoded by Bootstrap and won't follow --bs-primary. --- */
+.btn-primary {
+  --bs-btn-bg: var(--site-primary);
+  --bs-btn-border-color: var(--site-primary);
+  --bs-btn-hover-bg: var(--site-primary-dark);
+  --bs-btn-hover-border-color: var(--site-primary-dark);
+  --bs-btn-active-bg: var(--site-primary-dark);
+  --bs-btn-active-border-color: var(--site-primary-dark);
+  --bs-btn-disabled-bg: var(--site-primary);
+  --bs-btn-disabled-border-color: var(--site-primary);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--site-primary);
+  --bs-btn-border-color: var(--site-primary);
+  --bs-btn-hover-bg: var(--site-primary);
+  --bs-btn-hover-border-color: var(--site-primary);
+  --bs-btn-active-bg: var(--site-primary);
+  --bs-btn-active-border-color: var(--site-primary);
+}
+.btn-link {
+  color: var(--site-primary);
+}
+
+/* Secondary brand accent (violet) used sparingly for highlights/badges. */
+.badge-secondary,
+.bg-secondary-accent {
+  background-color: var(--site-secondary) !important;
+}
+.text-secondary-accent {
+  color: var(--site-secondary) !important;
+}
+
+.form-check-input:checked {
+  background-color: var(--site-primary);
+  border-color: var(--site-primary);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--site-primary);
+  box-shadow: 0 0 0 0.25rem rgba(13, 148, 136, 0.25);
+}
+
+.badge-verified {
+  background-color: #198754;
+}
+.badge-pending {
+  background-color: #6c757d;
+}
+
+/* --- Landing page (Home/About) --- */
+.hero-title {
+  color: var(--site-primary);
+  font-weight: 700;
+}
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.feature-icon.secondary {
+  color: var(--site-secondary);
+}
+.feature-icon.primary {
+  color: var(--site-primary);
+}

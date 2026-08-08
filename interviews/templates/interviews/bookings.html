@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Bookings | AlumniNexus{% endblock %}
+{% block content %}
+<h2 class="mb-3">My Interview Bookings</h2>
+<div class="table-responsive">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>Role</th><th>Company</th><th>Alumni</th><th>Date</th><th>Time</th><th>Meeting Link</th></tr></thead>
+    <tbody>
+      {% for interview in interviews %}
+      <tr>
+        <td>{{ interview.role_title }}</td>
+        <td>{{ interview.company }}</td>
+        <td>{{ interview.alumni.name }}</td>
+        <td>{{ interview.date }}</td>
+        <td>{{ interview.time }}</td>
+        <td><a href="{{ interview.meeting_link }}" target="_blank" rel="noopener">Join</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-muted">No bookings yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

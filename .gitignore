@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+devtest.sqlite3
+/staticfiles/
+/media/*
+!/media/profiles/
+/media/profiles/*
+!/media/profiles/default.png
+/logs/*.log
+.DS_Store

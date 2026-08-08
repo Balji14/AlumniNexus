@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Alumni Directory | AlumniNexus{% endblock %}
+{% block content %}
+<h2 class="mb-3">Alumni Directory</h2>
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-auto">
+    <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name, company, or skill">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+    <a href="{% url 'accounts:directory' %}" class="btn btn-link">Clear</a>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for person in alumni %}
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body text-center">
+      <img src="{{ person.image.url }}" class="rounded-circle mb-2" width="80" height="80" style="object-fit:cover">
+      <h5 class="card-title mb-0">{{ person.name }}</h5>
+      <p class="text-muted small">{{ person.batch|default:"" }}</p>
+      <p class="mb-1">{{ person.company|default:"—" }}</p>
+      <p class="small text-muted">{{ person.skills|default:"" }}</p>
+      <a href="{% url 'accounts:alumni_detail' person.pk %}" class="btn btn-sm btn-outline-primary">View Profile</a>
+      <a href="{% url 'chat:room' person.pk %}" class="btn btn-sm btn-primary">Message</a>
+    </div></div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No alumni found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

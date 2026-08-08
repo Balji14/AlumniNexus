@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Success Stories | AlumniNexus{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Success Stories</h2>
+  {% if can_post %}<a href="{% url 'insights:story_post' %}" class="btn btn-primary">Post Story</a>{% endif %}
+</div>
+<div class="row g-3">
+  {% for story in stories %}
+  <div class="col-md-6">
+    <div class="card h-100"><div class="card-body">
+      <div class="d-flex justify-content-between">
+        <h5 class="card-title">{{ story.title }}</h5>
+        {% if not story.verified %}<span class="badge badge-pending text-white">Pending</span>{% endif %}
+      </div>
+      <p class="card-text">{{ story.story }}</p>
+      <p class="small text-muted mb-0">by {{ story.posted_by.name }}</p>
+    </div></div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No success stories yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
