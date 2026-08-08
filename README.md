@@ -1,19 +1,17 @@
 # AlumniNexus
 
 A Django platform connecting students and alumni through job referrals, a
-shared resource bank, mock interview booking, podcasts, and real-time chat —
-with separate dashboards and permissions per role (Student / Alumni / Admin).
+shared resource bank, mock interview booking, podcasts, alumni-authored
+success stories/reviews/interview experiences, and real-time chat — with
+separate dashboards and permissions per role (Student / Alumni / Admin).
 
 ## Stack
 
-- Django 5.2, PostgreSQL, Django Channels + Redis (real-time chat over
-  WebSockets), server-rendered templates (Bootstrap 5 via CDN, no Node build
-  step), WhiteNoise (static files), django-storages/boto3 (optional S3 media
-  storage).
+Django 5.2 · PostgreSQL (SQLite for local dev) · Django Channels (real-time
+chat over WebSockets) · server-rendered templates with Bootstrap 5 via CDN —
+no Node build step anywhere in this project.
 
-## Local development
-
-**Option A — Run natively, zero infra (recommended for local dev):**
+## Getting started
 
 ```bash
 python -m venv .venv
@@ -24,20 +22,14 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-No Postgres, Redis, or Docker required — `.env` defaults `DATABASE_URL` to a
-local SQLite file, and `config/settings/dev.py` points chat at Django
-Channels' in-process layer instead of Redis. Both are single-process only
-(fine for `runserver`, not for anything beyond it).
+That's it — no Postgres, Redis, or Docker required to run this locally.
+`.env` defaults `DATABASE_URL` to a local SQLite file, and
+`config/settings/dev.py` points chat at Django Channels' in-process layer
+instead of Redis. Both are single-process only (fine for `runserver`, not for
+anything beyond it — see **Deploying to production** below for the real
+setup).
 
-**Option B — Docker (matches production topology: Postgres + Redis + Daphne):**
-
-```bash
-docker compose up --build
-```
-
-Starts Postgres, Redis, and the web app together (migrations and
-`collectstatic` run automatically on container start). Requires Docker
-Desktop actually running first. Visit http://localhost:8000.
+Visit http://127.0.0.1:8000.
 
 ### Demo data
 
@@ -64,16 +56,22 @@ WebSocket auth and cross-conversation isolation) via Channels' test utilities
 
 ## Deploying to production
 
-1. Set real environment variables (see `.env.example`): `SECRET_KEY`,
+1. Provision a real PostgreSQL database and a Redis instance (Channels needs
+   Redis once you're running more than one process).
+2. Set real environment variables (see `.env.example`): `SECRET_KEY`,
    `ALLOWED_HOSTS`, `DATABASE_URL`, `REDIS_URL`, and, if using S3 for
    uploads, `USE_S3=True` plus the `AWS_*` variables.
-2. Set `DJANGO_SETTINGS_MODULE=config.settings.production`.
-3. Because chat runs over WebSockets, the app must be served by an **ASGI**
+3. Set `DJANGO_SETTINGS_MODULE=config.settings.production`.
+4. Because chat runs over WebSockets, the app must be served by an **ASGI**
    server end-to-end — `daphne` (already in `requirements.txt`), not a
-   WSGI-only server like plain gunicorn without an ASGI worker.
-4. `python manage.py migrate && python manage.py collectstatic --noinput`
-   (the Docker entrypoint and the `Procfile` `release` step both do this for
-   you already).
+   WSGI-only server like plain gunicorn without an ASGI worker:
+   ```bash
+   python manage.py migrate
+   python manage.py collectstatic --noinput
+   daphne -b 0.0.0.0 -p 8000 config.asgi:application
+   ```
+   (`Procfile` runs these same steps automatically if you're deploying to a
+   platform that reads one, e.g. Render/Railway/Heroku-style hosts.)
 5. Create your first real admin account with
    `python manage.py createsuperuser` — in-product "Admin" accounts are
    otherwise only created by promoting an existing user from another admin's
