@@ -26,8 +26,22 @@ services:
           name: alumnexus-redis
           type: redis
           property: connectionString
+      # File storage — set to Cloudflare R2 (or any S3-compatible provider) so
+      # uploads survive redeploys; Render's filesystem is otherwise ephemeral.
+      # Set USE_S3 to "True" and fill in the AWS_* values below via the
+      # dashboard once you've created the R2 bucket + API token.
       - key: USE_S3
         value: "False"
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_STORAGE_BUCKET_NAME
+        sync: false
+      - key: AWS_S3_ENDPOINT_URL
+        sync: false
+      - key: AWS_S3_REGION_NAME
+        value: "auto"
       - key: PYTHON_VERSION
         value: "3.12.6"
       # Set real values for these in the Render dashboard after the first
