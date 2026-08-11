@@ -5,6 +5,11 @@ databases:
     user: alumnexus
 
 services:
+  - type: redis
+    name: alumnexus-redis
+    plan: free
+    ipAllowList: []
+
   - type: web
     name: alumnexus
     runtime: python
@@ -19,6 +24,11 @@ services:
       - key: DATABASE_URL
         fromDatabase:
           name: alumnexus-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: alumnexus-redis
+          type: redis
           property: connectionString
       - key: USE_S3
         value: "False"
