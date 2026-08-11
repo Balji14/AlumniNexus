@@ -71,11 +71,36 @@ WebSocket auth and cross-conversation isolation) via Channels' test utilities
    daphne -b 0.0.0.0 -p 8000 config.asgi:application
    ```
    (`Procfile` runs these same steps automatically if you're deploying to a
-   platform that reads one, e.g. Render/Railway/Heroku-style hosts.)
-5. Create your first real admin account with
-   `python manage.py createsuperuser` — in-product "Admin" accounts are
-   otherwise only created by promoting an existing user from another admin's
-   dashboard (`/management/users/`), never via self-registration.
+   Heroku-style host that reads one — note that **Render does not execute a
+   Procfile's `release:` step**, so on Render specifically, migrations have
+   to run as part of the build or start command instead — see below.)
+
+### Deploying to Render
+
+`render.yaml` in the repo root is a Render Blueprint — push it and Render
+provisions the web service (and a Redis instance) from it directly, no
+manual dashboard clicking required for the basics. It already wires
+`buildCommand` to run `migrate` on every deploy.
+
+You still need to, once, in the Render dashboard:
+- Add a PostgreSQL database (Render's own, or any reachable Postgres) and
+  set `DATABASE_URL` to its connection string — `render.yaml` leaves this
+  `sync: false`, meaning Render will prompt you for the value rather than
+  it living in the repo.
+- Set `ALLOWED_HOSTS` to your `*.onrender.com` domain (also not in the repo).
+
+**Creating the first Admin account:** Render's free plan has no Shell access,
+so you can't just run `python manage.py createsuperuser` interactively.
+`render.yaml`'s `startCommand` already handles this instead — set
+`DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD`, and
+`DJANGO_SUPERUSER_NAME` in the dashboard's Environment tab, redeploy, log in
+once, then delete `DJANGO_SUPERUSER_PASSWORD` (the account already exists;
+it doesn't need to keep sitting in an env var). It's safe to leave this in
+the start command permanently — it no-ops once the account exists.
+
+In-product "Admin" accounts beyond the first are otherwise only created by
+promoting an existing user from another admin's dashboard
+(`/management/users/`), never via self-registration.
 
 ## Project layout
 

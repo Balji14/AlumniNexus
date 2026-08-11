@@ -9,7 +9,11 @@ services:
     runtime: python
     plan: free
     buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput"
-    startCommand: "daphne -b 0.0.0.0 -p $PORT config.asgi:application"
+    # createsuperuser is safe to run on every boot: it no-ops (via `|| true`)
+    # once the account exists. This is how the first Admin account gets
+    # created on Render's free plan, which has no Shell access for running
+    # one-off management commands manually.
+    startCommand: "python manage.py createsuperuser --noinput || true; daphne -b 0.0.0.0 -p $PORT config.asgi:application"
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: config.settings.production
@@ -26,3 +30,12 @@ services:
         value: "False"
       - key: PYTHON_VERSION
         value: "3.12.6"
+      # Set real values for these in the Render dashboard after the first
+      # deploy creates the account, then delete DJANGO_SUPERUSER_PASSWORD —
+      # it doesn't need to stay set once you've logged in.
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      - key: DJANGO_SUPERUSER_NAME
+        sync: false
