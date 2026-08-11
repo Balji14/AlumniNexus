@@ -1,9 +1,3 @@
-databases:
-  - name: alumnexus-db
-    plan: free
-    databaseName: alumnexus
-    user: alumnexus
-
 services:
   - type: redis
     name: alumnexus-redis
@@ -22,9 +16,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: alumnexus-db
-          property: connectionString
+        sync: false
       - key: REDIS_URL
         fromService:
           name: alumnexus-redis
