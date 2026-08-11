@@ -16,7 +16,10 @@ urlpatterns = [
     path("management/", include("adminpanel.urls")),
 ]
 
-if settings.DEBUG:
+if not settings.USE_S3:
+    # Serve locally-stored media directly. Fine for a small app without a
+    # CDN/S3 bucket in front of it; once USE_S3=True, uploads are served
+    # straight from the bucket instead and this route isn't needed.
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 handler403 = "core.views.handler403"
